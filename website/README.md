@@ -22,8 +22,8 @@ npm run placeholders  # rigenera le immagini placeholder dei pezzi
    - `mio-pezzo.en.md` (versione inglese)
    con lo stesso nome base. Frontmatter di riferimento (copia da un file esistente):
    `title, category (figures|home|tools|art), origin, materials, colors, height, photos[], alt, featured, order`.
-   `height` (e opzionali `dimensions`, `layerHeight`, `weight`, `printTime`) restano
-   vuoti `''` finché non c'è il valore vero: nella tabella specifiche mostrano un trattino.
+   `height` (e opzionali `dimensions`, `weight`) restano vuoti `''` finché non c'è
+   il valore vero: nella tabella specifiche mostrano un trattino.
 3. `featured: true` lo fa apparire tra i "Lavori selezionati" in home. `order` decide l'ordine in galleria.
 4. Riferimenti al pezzo: `lavori/mio-pezzo` in italiano, `en/works/mio-pezzo` in inglese.
 

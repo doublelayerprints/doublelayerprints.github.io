@@ -56,13 +56,11 @@ const darkSrc = asset(srcDark);
         <p class="plate__cat">{t(catKey)}&nbsp;·&nbsp;{t(originKey)}</p>
       </div>
       {
-        !isTile &&
-          (entry.data.materials || entry.data.layerHeight) && (
-            <p class="plate__spec">
-              {entry.data.materials && <span>{entry.data.materials}</span>}
-              {entry.data.layerHeight && <span>{entry.data.layerHeight}</span>}
-            </p>
-          )
+        !isTile && entry.data.materials && (
+          <p class="plate__spec">
+            <span>{entry.data.materials}</span>
+          </p>
+        )
       }
     </div>
   </a>
