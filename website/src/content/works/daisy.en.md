@@ -4,7 +4,7 @@ category: figures
 origin: remix
 materials: 'PLA / PLA+'
 colors: 'yellow, orange, pink, green, brown, white'
-height: ''
+height: '16 cm'
 dimensions: ''
 layerHeight: ''
 weight: ''

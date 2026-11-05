@@ -4,7 +4,7 @@ category: figures
 origin: remix
 materials: 'PLA / PLA+'
 colors: 'nero, arancione, bianco'
-height: ''
+height: '17 cm'
 dimensions: ''
 layerHeight: ''
 weight: ''
