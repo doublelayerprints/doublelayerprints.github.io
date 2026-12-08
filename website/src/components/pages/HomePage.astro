@@ -28,7 +28,7 @@ const works = (await getCollection('works'))
    Un'eventuale nona tessera diventa una banda a tutta larghezza (regola
    :last-child nel CSS qui sotto). */
 const spotlightSlugs = [
-  'mario', 'umbreon', 'sorcerer-mickey', 'tweety', 'daffy-duck', 'gardevoir', 'diddy-kong', 'shy-guy', 'katana-stand',
+  'rayquaza', 'mario', 'umbreon', 'sorcerer-mickey', 'tweety', 'daffy-duck', 'gardevoir', 'diddy-kong', 'katana-stand',
 ] as const;
 const spotlight = spotlightSlugs
   .map((slug) => works.find((e) => e.id.replace(/\.(it|en)$/, '') === slug))

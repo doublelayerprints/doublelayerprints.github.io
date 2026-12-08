@@ -13,7 +13,7 @@ photos:
   - 'images/works/rayquaza-3.jpg'
   - 'images/works/rayquaza-4.jpg'
 alt: 'Black Rayquaza with red and yellow details coiled on a white cloud, 3D printed in multicolor'
-featured: false
+featured: true
 order: 26
 ---
 

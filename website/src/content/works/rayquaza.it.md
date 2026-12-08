@@ -13,7 +13,7 @@ photos:
   - 'images/works/rayquaza-3.jpg'
   - 'images/works/rayquaza-4.jpg'
 alt: 'Rayquaza nero con dettagli rossi e gialli che si avvolge su una nuvola bianca, stampato in 3D a colori'
-featured: false
+featured: true
 order: 26
 ---
 
