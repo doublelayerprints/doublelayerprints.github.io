@@ -158,7 +158,7 @@ const isCurrent = (route: string) =>
     background: color-mix(in srgb, var(--paper) 94%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bw-surface) solid var(--line);
   }
 
   .nav__inner {
@@ -176,11 +176,11 @@ const isCurrent = (route: string) =>
     gap: 0.45rem;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.08rem;
+    font-size: var(--text-base);
     letter-spacing: -0.01em;
     margin-right: auto;
     text-decoration: none;
-    transition: opacity 0.16s ease;
+    transition: opacity var(--dur-fast) var(--ease-lay);
     flex-shrink: 0;
     white-space: nowrap;
   }
@@ -190,8 +190,24 @@ const isCurrent = (route: string) =>
   .nav__brand span {
     text-decoration: none;
   }
-  .nav__brand:hover {
-    opacity: 0.85;
+  .nav__brand:active {
+    opacity: 0.7;
+  }
+  @media (hover: hover) {
+    .nav__brand:hover {
+      opacity: 0.85;
+    }
+  }
+  /* Touch: area di tocco del marchio a 44px senza spostarlo */
+  @media (pointer: coarse) {
+    .nav__brand {
+      position: relative;
+    }
+    .nav__brand::before {
+      content: '';
+      position: absolute;
+      inset: -0.65rem -0.4rem;
+    }
   }
   .nav__brand-a {
     color: var(--purple-text);
@@ -215,7 +231,7 @@ const isCurrent = (route: string) =>
   .nav__brand-sub {
     font-family: var(--font-mono);
     font-weight: 400;
-    font-size: 0.74rem;
+    font-size: var(--text-xs);
     color: var(--muted);
     letter-spacing: 0.02em;
   }
@@ -238,11 +254,11 @@ const isCurrent = (route: string) =>
   .nav__links a {
     position: relative;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: var(--text-ui);
     padding-block: 0.35rem;
     color: var(--ink-soft);
     text-decoration: none;
-    transition: color 0.16s ease;
+    transition: color var(--dur-fast) var(--ease-lay);
   }
   .nav__links a::after {
     content: '';
@@ -254,14 +270,22 @@ const isCurrent = (route: string) =>
     background: var(--gold);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.18s ease;
+    transition: transform var(--dur-fast) var(--ease-lay);
   }
-  .nav__links a:hover {
+  .nav__links a:active {
     color: var(--ink);
   }
-  .nav__links a:hover::after,
+  .nav__links a:active::after,
   .nav__links a[aria-current='page']::after {
     transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .nav__links a:hover {
+      color: var(--ink);
+    }
+    .nav__links a:hover::after {
+      transform: scaleX(1);
+    }
   }
   .nav__links a[aria-current='page'] {
     color: var(--purple-text);
@@ -287,8 +311,12 @@ const isCurrent = (route: string) =>
     display: none;
     flex-direction: column;
     gap: 5px;
-    padding: 0.5rem;
-    margin-right: -0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    margin-right: -11px; /* il tratto di 22px resta allineato al bordo */
     background: transparent;
     border: none;
     cursor: pointer;
@@ -299,8 +327,8 @@ const isCurrent = (route: string) =>
     height: 2px;
     background: var(--ink);
     transition:
-      transform 0.2s ease,
-      opacity 0.2s ease;
+      transform var(--dur-fast) var(--ease-lay),
+      opacity var(--dur-fast) var(--ease-lay);
   }
   .nav__toggle[aria-expanded='true'] i:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
@@ -314,15 +342,15 @@ const isCurrent = (route: string) =>
 
   /* Mobile panel */
   .nav__panel {
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bw-surface) solid var(--line);
     background: var(--paper);
   }
   .nav__panel-links a {
     display: block;
     padding-block: 0.85rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bw-surface) solid var(--line);
     font-weight: 500;
-    font-size: 1.05rem;
+    font-size: var(--text-base);
     text-decoration: none;
     color: var(--ink);
   }

@@ -23,6 +23,10 @@ const firstParagraph = entry.body?.split('\n\n')[0]?.slice(0, 155) ?? '';
 const mailSubject = t('work.mailSubject').replace('{title}', entry.data.title);
 const isPlaceholder = entry.data.photos[0].endsWith('.svg');
 const darkVariant = (p: string) => p.replace(/\.svg$/, '-dark.svg');
+/* Miniature: a righe piene. Multipli di 3 su tre colonne, altrimenti due:
+   con 3 miniature (4 foto) la terza non resta più sola a metà riga. */
+const thumbCount = entry.data.photos.length - 1;
+const thumbCols = thumbCount > 0 && thumbCount % 3 === 0 ? 3 : 2;
 
 const sections: Array<{ id: string; label: UIKey }> = [
   { id: 'pezzo', label: 'rail.piece' },
@@ -69,7 +73,7 @@ const sections: Array<{ id: string; label: UIKey }> = [
           </figure>
           {
             entry.data.photos.length > 1 && (
-              <div class="detail__thumbs">
+              <div class="detail__thumbs" style={`--cols:${thumbCols}`}>
                 {entry.data.photos.slice(1).map((p) => (
                   <div class={isPlaceholder ? 'photo photo--thumb' : 'photo photo--thumb photo--thumb--tall'}>
                     <img
@@ -101,20 +105,24 @@ const sections: Array<{ id: string; label: UIKey }> = [
         </div>
 
         <div class="detail__info">
-          <p class="detail__cat">; {t(catKey).toUpperCase()} — {t(originKey).toUpperCase()}</p>
-          <h1 class="detail__title">{entry.data.title}</h1>
-          <div class="prose detail__desc" set:html={contentHtml} />
-
-          <div id="specifiche">
-            <p class="detail__specs-eyebrow" aria-hidden="true">; SLICER DATA</p>
-            <h2 class="detail__specs-title">{t('work.specs')}</h2>
-            <SpecTable entry={entry} lang={lang} />
+          <div class="detail__head">
+            <p class="detail__cat">; {t(catKey).toUpperCase()} — {t(originKey).toUpperCase()}</p>
+            <h1 class="detail__title">{entry.data.title}</h1>
+            <div class="prose detail__desc" set:html={contentHtml} />
           </div>
 
-          <div class="detail__cta">
-            <a class="btn btn--solid" href={emailLink(mailSubject)}>
-              {t('work.cta')}
-            </a>
+          <div class="detail__rest">
+            <div id="specifiche">
+              <p class="detail__specs-eyebrow" aria-hidden="true">; SLICER DATA</p>
+              <h2 class="detail__specs-title">{t('work.specs')}</h2>
+              <SpecTable entry={entry} lang={lang} />
+            </div>
+
+            <div class="detail__cta">
+              <a class="btn btn--solid" href={emailLink(mailSubject)}>
+                {t('work.cta')}
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -146,8 +154,20 @@ const sections: Array<{ id: string; label: UIKey }> = [
     font-size: var(--text-sm);
     color: var(--muted);
   }
-  .back:hover {
-    color: var(--ink);
+  @media (hover: hover) {
+    .back:hover {
+      color: var(--ink);
+    }
+  }
+  @media (pointer: coarse) {
+    .back {
+      position: relative;
+    }
+    .back::before {
+      content: '';
+      position: absolute;
+      inset: -0.75rem -0.4rem;
+    }
   }
 
   .detail {
@@ -156,17 +176,40 @@ const sections: Array<{ id: string; label: UIKey }> = [
     gap: clamp(2rem, 5vw, 4.5rem);
     margin-top: 1.8rem;
   }
+  /* Desktop: la colonna del testo resta in vista mentre si scorrono le
+     foto (solo se ci sta nell'altezza della finestra). */
+  @media (min-width: 961px) and (min-height: 800px) {
+    .detail__info {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+    }
+  }
+  /* Mobile: titolo e descrizione aprono la scheda, poi le foto, poi
+     specifiche e richiesta. Il contenitore si dissolve nella griglia. */
   @media (max-width: 960px) {
     .detail {
       grid-template-columns: 1fr;
+    }
+    .detail__info {
+      display: contents;
+    }
+    .detail__head {
+      order: 1;
+    }
+    .detail__photos {
+      order: 2;
+    }
+    .detail__rest {
+      order: 3;
     }
   }
 
   /* Foto: plate con bordo, come l'hero */
   .photo--main {
-    border: 1px solid var(--line-dark);
+    border: var(--bw-surface) solid var(--line-dark);
     background: var(--paper-dim);
-    padding: 0.55rem;
+    padding: var(--frame-pad);
   }
   .photo--main img {
     width: 100%;
@@ -179,14 +222,14 @@ const sections: Array<{ id: string; label: UIKey }> = [
   }
   .detail__thumbs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
     gap: 0.8rem;
     margin-top: 0.8rem;
   }
   .photo--thumb {
     aspect-ratio: 4 / 3;
-    border: 1px solid var(--line-dark);
-    padding: 0.3rem;
+    border: var(--bw-surface) solid var(--line-dark);
+    padding: var(--frame-pad-sm);
     background: var(--paper-dim);
   }
   /* foto vere in verticale: miniatura 3:4 = figura intera, senza crop */

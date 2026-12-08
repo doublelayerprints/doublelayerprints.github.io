@@ -86,6 +86,11 @@ export const ui = {
     'works.filterLabel': 'Filtra per categoria',
     'works.empty': 'Nessun pezzo con questi filtri, per ora.',
     'works.count': 'pezzi',
+    'works.count.one': 'pezzo',
+    'works.fill.title': 'Non trovi quello che cerchi?',
+    'works.fill.text':
+      'Raccontaci l\u2019idea: la stampiamo su misura, strato dopo strato.',
+    'works.fill.action': 'Parliamone',
 
     // Categorie
     'cat.figures': 'Figure',
@@ -127,7 +132,7 @@ export const ui = {
 
     // Contatti — form
     'rail.write': 'Scrivici',
-    'form.eyebrow': '; SCRIVI DA QUI / RISPOSTA 24H',
+    'form.eyebrow': '; SCRIVI DA QUI',
     'form.title': 'Scrivici',
     'form.intro':
       'Compila il modulo: il messaggio ci arriva direttamente per email e rispondiamo entro un giorno.',
@@ -234,6 +239,11 @@ export const ui = {
     'works.filterLabel': 'Filter by category',
     'works.empty': 'No pieces with these filters, yet.',
     'works.count': 'pieces',
+    'works.count.one': 'piece',
+    'works.fill.title': 'Can\u2019t find what you\u2019re looking for?',
+    'works.fill.text':
+      'Tell us your idea: we\u2019ll print it to order, layer by layer.',
+    'works.fill.action': 'Let\u2019s talk',
 
     'cat.figures': 'Figures',
     'cat.home': 'Home',
@@ -271,7 +281,7 @@ export const ui = {
 
     // Contacts — form
     'rail.write': 'Write to us',
-    'form.eyebrow': '; WRITE RIGHT HERE / 24H RESPONSE',
+    'form.eyebrow': '; WRITE RIGHT HERE',
     'form.title': 'Write to us',
     'form.intro':
       'Fill in the form: the message lands straight in our inbox and we reply within a day.',

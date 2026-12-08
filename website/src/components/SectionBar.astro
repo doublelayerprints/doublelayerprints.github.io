@@ -64,7 +64,7 @@ const first = items[0];
       background: color-mix(in srgb, var(--paper) 94%, transparent);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: var(--bw-surface) solid var(--line);
     }
   }
 
@@ -74,7 +74,7 @@ const first = items[0];
     gap: 0.45rem;
     white-space: nowrap;
     font-family: var(--font-mono);
-    font-size: 0.72rem; /* voce della rail: stessa scala dell'indice */
+    font-size: var(--text-xs); /* voce della rail: stessa scala dell'indice */
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--muted);
@@ -92,7 +92,7 @@ const first = items[0];
 
   /* Cambio sezione: micro-ingresso, come le label della rail in scena */
   .sbar__label[data-bump] {
-    animation: sbar-in 0.28s var(--ease-lay);
+    animation: sbar-in var(--dur-mid) var(--ease-lay);
   }
   @keyframes sbar-in {
     from {

@@ -343,8 +343,10 @@ const typeOptions: Array<{ key: UIKey }> = [
 <style>
   .form {
     position: relative;
-    border: 1px solid var(--line-dark);
-    background: var(--paper);
+    border: var(--bw-surface) solid var(--line-dark);
+    /* piastra un gradino sopra la pagina, campi un gradino sotto:
+       i due bordi non si leggono come una scatola dentro una scatola */
+    background: var(--paper-dim);
     padding: clamp(1.6rem, 3vw, 2.1rem);
   }
   /* Barra oro in cima: si stende quando qualcuno inizia a compilare */
@@ -358,7 +360,7 @@ const typeOptions: Array<{ key: UIKey }> = [
     background: var(--gold);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.28s var(--ease-lay);
+    transition: transform var(--dur-mid) var(--ease-lay);
   }
   .form:focus-within::before {
     transform: scaleX(1);
@@ -384,18 +386,20 @@ const typeOptions: Array<{ key: UIKey }> = [
     width: 100%;
     padding: 0.78rem 0.9rem;
     font-family: var(--font-body);
-    font-size: 0.98rem;
+    font-size: var(--text-ui);
     line-height: 1.5;
     color: var(--ink);
-    background: var(--paper-dim);
-    border: 1.5px solid var(--line-dark);
+    background: var(--paper);
+    border: var(--bw-ui) solid var(--line-dark);
     border-radius: 0;
-    transition: border-color 0.16s ease;
+    transition: border-color var(--dur-fast) var(--ease-lay);
   }
-  .form input:hover,
-  .form select:hover,
-  .form textarea:hover {
-    border-color: var(--muted);
+  @media (hover: hover) {
+    .form input:hover,
+    .form select:hover,
+    .form textarea:hover {
+      border-color: var(--muted);
+    }
   }
   .form input:focus,
   .form select:focus,
@@ -437,16 +441,18 @@ const typeOptions: Array<{ key: UIKey }> = [
     width: 100%;
     padding: 0.78rem 2.6rem 0.78rem 0.9rem;
     font-family: var(--font-body);
-    font-size: 0.98rem;
+    font-size: var(--text-ui);
     line-height: 1.5;
     text-align: left;
     color: var(--ink);
-    background: var(--paper-dim);
-    border: 1.5px solid var(--line-dark);
-    transition: border-color 0.16s ease;
+    background: var(--paper);
+    border: var(--bw-ui) solid var(--line-dark);
+    transition: border-color var(--dur-fast) var(--ease-lay);
   }
-  .form__select-trigger:hover {
-    border-color: var(--muted);
+  @media (hover: hover) {
+    .form__select-trigger:hover {
+      border-color: var(--muted);
+    }
   }
   .form__select-trigger:focus-visible,
   .form__select-trigger[aria-expanded='true'],
@@ -470,8 +476,8 @@ const typeOptions: Array<{ key: UIKey }> = [
     overflow-y: auto;
     overscroll-behavior: contain;
     list-style: none;
-    background: var(--paper-dim);
-    border: 1.5px solid var(--purple-text);
+    background: var(--paper);
+    border: var(--bw-ui) solid var(--purple-text);
     box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 12%, transparent);
   }
   /* Le opzioni nascono via JS: fuori dallo scope CSS di Astro */
@@ -481,15 +487,20 @@ const typeOptions: Array<{ key: UIKey }> = [
     justify-content: space-between;
     gap: 1rem;
     padding: 0.62rem 0.7rem;
-    font-size: 0.95rem;
+    font-size: var(--text-ui);
     line-height: 1.35;
     color: var(--ink);
     cursor: pointer;
   }
-  .form__select-list :global(li:hover),
   .form__select-list :global(li[data-active]) {
     background: var(--purple);
-    color: #fff;
+    color: var(--on-accent);
+  }
+  @media (hover: hover) {
+    .form__select-list :global(li:hover) {
+      background: var(--purple);
+      color: var(--on-accent);
+    }
   }
   .form__select-list :global(li[aria-selected='true']) {
     font-weight: 700;
@@ -502,7 +513,7 @@ const typeOptions: Array<{ key: UIKey }> = [
   }
   .form__select-list :global(li[aria-selected='true']:hover)::after,
   .form__select-list :global(li[aria-selected='true'][data-active])::after {
-    color: #fff;
+    color: var(--on-accent);
   }
 
   .field__chevron {
@@ -514,7 +525,7 @@ const typeOptions: Array<{ key: UIKey }> = [
     transform: translateY(-50%);
     color: var(--purple-text);
     pointer-events: none;
-    transition: transform 0.18s var(--ease-lay);
+    transition: transform var(--dur-fast) var(--ease-lay);
   }
   .field__select:has(.form__select-trigger[aria-expanded='true']) .field__chevron {
     transform: translateY(-50%) rotate(180deg);
@@ -540,8 +551,8 @@ const typeOptions: Array<{ key: UIKey }> = [
 
   .form__status {
     margin-top: 1.15rem;
-    border: 1px solid var(--line-dark);
-    background: var(--paper-dim);
+    border: var(--bw-surface) solid var(--line-dark);
+    background: var(--paper);
     padding: 1rem 1.1rem;
   }
   .form__code {

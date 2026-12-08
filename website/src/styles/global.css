@@ -93,7 +93,7 @@
 
   /* Accento "macchina" dell'animazione (teste di stampa, riga G-code in
      esecuzione): viola su PLA White, oro su Notturno. */
-  --print-accent: #5b2e91;
+  --print-accent: var(--purple);
 
   /* Type */
   --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
@@ -102,6 +102,7 @@
 
   --text-xs: 0.78rem;
   --text-sm: 0.92rem;
+  --text-ui: 0.98rem;      /* controlli: bottoni, campi, link di menu */
   --text-base: 1.0625rem;
   --text-md: 1.28rem;
   --text-lg: 1.6rem;
@@ -114,9 +115,25 @@
   --gutter: clamp(1.25rem, 4.5vw, 3rem);
   --space-section: clamp(2.75rem, 6.5vw, 4.5rem);
 
-  /* Motion */
+  /* Colori costanti (non cambiano col tema) */
+  --on-accent: #fff;       /* testo su riempimenti viola */
+  --ink-fixed: #241a30;    /* Nozzle Ink fisso: testo su oro, piatto "T" */
+
+  /* Bordi: 1.5px per ciò che si tocca (bottoni, chip, campi),
+     1px per le superfici (piastre, card, tabelle) */
+  --bw-ui: 1.5px;
+  --bw-surface: 1px;
+
+  /* Cornice foto (hero, chi siamo, scheda pezzo) e miniature */
+  --frame-pad: 0.55rem;
+  --frame-pad-sm: 0.3rem;
+
+  /* Motion: tre durate, una sola curva per le risposte dell'interfaccia */
   --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.05);
   --ease-lay: cubic-bezier(0.3, 0.7, 0.3, 1);
+  --dur-fast: 0.18s;
+  --dur-mid: 0.28s;
+  --dur-slow: 0.5s;
 }
 
 /* ------------------------------------------------------------
@@ -209,13 +226,12 @@ h4 {
 
 ::selection {
   background: var(--gold);
-  color: #241a30; /* su oro serve sempre testo scuro, in entrambi i temi */
+  color: var(--ink-fixed); /* su oro serve sempre testo scuro, in entrambi i temi */
 }
 
 :focus-visible {
   outline: 2.5px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -312,7 +328,7 @@ h4 {
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
-  transition: top 0.2s;
+  transition: top var(--dur-fast) var(--ease-lay);
 }
 .skip-link:focus {
   top: 0.75rem;
@@ -375,31 +391,39 @@ h4 {
   gap: 0.55rem;
   padding: 0.85rem 1.5rem;
   font-weight: 500;
-  font-size: 0.98rem;
+  font-size: var(--text-ui);
   line-height: 1;
   text-decoration: none;
   color: var(--ink);
-  border: 1.5px solid var(--ink);
+  border: var(--bw-ui) solid var(--ink);
   background: transparent;
   transition:
-    background-color 0.18s ease,
-    color 0.18s ease,
-    border-color 0.18s ease;
+    background-color var(--dur-fast) var(--ease-lay),
+    color var(--dur-fast) var(--ease-lay),
+    border-color var(--dur-fast) var(--ease-lay),
+    transform var(--dur-fast) var(--ease-lay);
 }
-.btn:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn--solid {
   background: var(--purple);
   border-color: var(--purple);
-  color: #fff;
+  color: var(--on-accent);
 }
-.btn--solid:hover {
-  background: var(--purple-deep);
-  border-color: var(--purple-deep);
-  color: #fff;
+@media (hover: hover) {
+  .btn--solid:hover {
+    background: var(--purple-deep);
+    border-color: var(--purple-deep);
+    color: var(--on-accent);
+  }
 }
 
 /* ------------------------------------------------------------
@@ -423,11 +447,24 @@ h4 {
   background: var(--gold);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-fast) var(--ease-lay);
 }
-.link:hover::after,
-.link:focus-visible::after {
+.link:focus-visible::after,
+.link:active::after {
   transform: scaleX(1);
+}
+@media (hover: hover) {
+  .link:hover::after {
+    transform: scaleX(1);
+  }
+}
+/* Touch: l'area di tocco arriva a 44px senza spostare il testo */
+@media (pointer: coarse) {
+  .link::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.4rem;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -437,21 +474,32 @@ h4 {
   padding: 0.5rem 1.05rem;
   font-size: var(--text-sm);
   font-weight: 500;
-  border: 1px solid var(--line-dark);
+  border: var(--bw-ui) solid var(--line-dark);
   color: var(--ink);
   background: transparent;
   transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    border-color 0.16s ease;
+    background-color var(--dur-fast) var(--ease-lay),
+    color var(--dur-fast) var(--ease-lay),
+    border-color var(--dur-fast) var(--ease-lay),
+    transform var(--dur-fast) var(--ease-lay);
 }
-.chip:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--ink);
+  }
+}
+.chip:active {
+  transform: translateY(1px);
 }
 .chip[aria-pressed='true'] {
   background: var(--purple);
   border-color: var(--purple);
-  color: #fff;
+  color: var(--on-accent);
+}
+@media (pointer: coarse) {
+  .chip {
+    padding-block: 0.68rem;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -472,7 +520,8 @@ h4 {
 
 /* ------------------------------------------------------------
    Motion — un solo momento coreografato: il load dell'hero.
-   Tutto il resto risponde all'utente (hover, filtri).
+   Tutto il resto risponde all'utente (hover, pressione, filtri)
+   con le tre durate dei token (--dur-fast / --dur-mid / --dur-slow).
    ------------------------------------------------------------ */
 @keyframes register {
   from {
@@ -525,21 +574,22 @@ h4 {
   .anim-laydown:nth-child(4) {
     animation-delay: 0.3s;
   }
-  /* Con l'intro "Deposizione" (2026-10-16) tagline e CTA salgono al
-     rilascio, quando l'inchiostro torna pieno; se l'intro viene
-     interrotta, [data-scene-skip] li rilascia subito. */
+  /* Con l'intro "Deposizione" tagline e CTA salgono al rilascio,
+     quando l'inchiostro torna pieno (~1.45s dall'avvio, vedi SEGS in
+     HeroScene); se l'intro viene interrotta, [data-scene-skip] li
+     rilascia subito. */
   .anim-rise {
-    animation: rise 0.7s ease 1.9s both;
+    animation: rise 0.7s var(--ease-lay) 1.45s both;
   }
   .anim-rise-late {
-    animation: rise 0.7s ease 2.05s both;
+    animation: rise 0.7s var(--ease-lay) 1.6s both;
   }
 }
 
 /* ------------------------------------------------------------
    Scena hero "Deposizione" — l'intro che stampa la home strato
    per strato all'arrivo. Il JS (HeroScene) è solo il clock di una
-   timeline temporale (~2.35s): scrive le var di progresso sulla
+   timeline temporale (~1.85s): scrive le var di progresso sulla
    scena; qui tutte le trasformazioni. Prima del 2026-10-16 il
    progresso era schiavizzato allo scroll con l'hero pinnato su
    uno stage da 240svh: ora la pagina è alta quanto il contenuto

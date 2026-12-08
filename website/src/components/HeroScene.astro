@@ -2,7 +2,7 @@
 /**
  * Scena hero "Deposizione" — l'intro che stampa l'hero strato per
  * strato all'arrivo in home. Dal 2026-10-16 è una timeline temporale
- * (~2.35s): prima il progresso era schiavizzato allo scroll, con
+ * (~1.85s): prima il progresso era schiavizzato allo scroll, con
  * l'hero pinnato su uno stage da 240svh; ora la pagina è alta quanto
  * il suo contenuto e lo scroll scende dal primo istante.
  * Il primo paint è la pagina intera (il riposo coincide con i default
@@ -107,15 +107,17 @@ const { id } = Astro.props;
     };
 
     /* Timeline: segmenti [pDa, pA, secondi]. Le durate comprimono in
-       ~2.35s ciò che prima dipendeva da ~1.4 schermate di scroll.
+       ~1.85s ciò che prima dipendeva da ~1.4 schermate di scroll. Il
+       rilascio parte a ~1.45s: è il ritardo di tagline e CTA
+       (.anim-rise in global.css), da tenere allineati.
        Dentro ogni finestra vale l'easing W(); il raccordo tra
        segmenti è lineare sulla stessa p, quindi senza scatti. */
     var SEGS = [
-      [0.0, 0.10, 0.20],  /* pausa: la pagina intera si vede */
-      [0.10, 0.28, 0.35], /* dissolvenza + bed che si arma */
-      [0.28, 0.60, 1.25], /* stampa strato per strato */
-      [0.60, 0.68, 0.10], /* pausa sull'oggetto stampato */
-      [0.68, 1.00, 0.45]  /* rilascio: l'inchiostro torna pieno */
+      [0.0, 0.10, 0.14],  /* pausa: la pagina intera si vede */
+      [0.10, 0.28, 0.28], /* dissolvenza + bed che si arma */
+      [0.28, 0.60, 0.95], /* stampa strato per strato */
+      [0.60, 0.68, 0.08], /* pausa sull'oggetto stampato */
+      [0.68, 1.00, 0.40]  /* rilascio: l'inchiostro torna pieno */
     ];
     var TOTAL = 0;
     for (var i = 0; i < SEGS.length; i++) TOTAL += SEGS[i][2];

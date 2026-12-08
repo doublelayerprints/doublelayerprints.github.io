@@ -68,7 +68,7 @@ const darkSrc = asset(srcDark);
 
 <style>
   .plate {
-    border: 1px solid var(--line-dark);
+    border: var(--bw-surface) solid var(--line-dark);
     background: var(--paper);
     height: 100%;
   }
@@ -91,12 +91,17 @@ const darkSrc = asset(srcDark);
     background: var(--gold);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.28s var(--ease-lay);
+    transition: transform var(--dur-mid) var(--ease-lay);
     z-index: 1;
   }
-  .plate__link:hover .plate__gold,
-  .plate__link:focus-visible .plate__gold {
+  .plate__link:focus-visible .plate__gold,
+  .plate__link:active .plate__gold {
     transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .plate__link:hover .plate__gold {
+      transform: scaleX(1);
+    }
   }
 
   .plate__media {
@@ -105,7 +110,7 @@ const darkSrc = asset(srcDark);
     aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--paper-dim);
-    border-bottom: 1px solid var(--line-dark);
+    border-bottom: var(--bw-surface) solid var(--line-dark);
   }
   /* foto vere in verticale: riquadro 3:4 = figura intera, senza crop */
   .plate__media--tall {
@@ -115,11 +120,6 @@ const darkSrc = asset(srcDark);
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s var(--ease-lay);
-  }
-  .plate__link:hover .plate__media img,
-  .plate__link:focus-visible .plate__media img {
-    transform: scale(1.025);
   }
 
   /* Placeholder doppia sorgente: variante Notturno degli SVG */
@@ -143,7 +143,7 @@ const darkSrc = asset(srcDark);
   }
 
   .plate__title {
-    font-size: 1.22rem;
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--ink);
   }
@@ -169,11 +169,8 @@ const darkSrc = asset(srcDark);
   .plate--tile .plate__media {
     aspect-ratio: auto;
   }
-  /* niente zoom al hover: ritaglierebbe i bordi dell'oggetto */
-  .plate--tile .plate__link:hover .plate__media img,
-  .plate--tile .plate__link:focus-visible .plate__media img {
-    transform: none;
-  }
+  /* nessuno zoom al hover, né qui né in galleria: ritaglierebbe i
+     bordi dell'oggetto. Il feedback è la linea oro che si stende. */
   /* meta su righe singole: altezza stabile, la cella resta ~3:4 */
   .plate--tile .plate__title,
   .plate--tile .plate__cat {
@@ -185,7 +182,7 @@ const darkSrc = asset(srcDark);
     min-width: 0;
   }
   .plate--tile .plate__title {
-    font-size: 1.05rem;
+    font-size: var(--text-base);
   }
 
   @media (max-width: 520px) {

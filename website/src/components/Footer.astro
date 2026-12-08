@@ -71,7 +71,7 @@ const menuLinks = [
     margin-top: 1.4rem;
     max-width: 30ch;
     color: color-mix(in srgb, var(--on-dark-text) 72%, transparent);
-    font-size: 0.98rem;
+    font-size: var(--text-ui);
   }
 
   .footer__heading {
@@ -99,14 +99,55 @@ const menuLinks = [
 
   .footer__menu a,
   .footer__contacts a {
-    font-size: 0.96rem;
+    position: relative;
+    font-size: var(--text-ui);
     color: color-mix(in srgb, var(--on-dark-text) 85%, transparent);
     text-decoration: none;
-    transition: color 0.16s ease;
+    transition: color var(--dur-fast) var(--ease-lay);
   }
-  .footer__menu a:hover,
-  .footer__contacts a:hover {
-    color: var(--gold);
+  /* stessa sottolineatura oro dei link del sito (.link, nav) */
+  .footer__menu a::after,
+  .footer__contacts a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.15rem;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-lay);
+  }
+  .footer__menu a:focus-visible,
+  .footer__contacts a:focus-visible,
+  .footer__menu a:active,
+  .footer__contacts a:active {
+    color: var(--on-dark-text);
+  }
+  .footer__menu a:focus-visible::after,
+  .footer__contacts a:focus-visible::after,
+  .footer__menu a:active::after,
+  .footer__contacts a:active::after {
+    transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .footer__menu a:hover,
+    .footer__contacts a:hover {
+      color: var(--on-dark-text);
+    }
+    .footer__menu a:hover::after,
+    .footer__contacts a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  @media (pointer: coarse) {
+    .footer__menu a::before,
+    .footer__contacts a::before {
+      content: '';
+      position: absolute;
+      inset: -0.6rem -0.4rem;
+    }
   }
 
   .footer__colophon {
@@ -119,12 +160,12 @@ const menuLinks = [
   }
   .footer__colophon-code {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.02em;
     color: color-mix(in srgb, var(--on-dark-text) 55%, transparent);
   }
   .footer__colophon-copy {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: color-mix(in srgb, var(--on-dark-text) 55%, transparent);
   }
 </style>

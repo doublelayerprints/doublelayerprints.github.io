@@ -112,10 +112,10 @@ const channels = [
 
   .chan {
     position: relative;
-    border: 1px solid var(--line-dark);
+    border: var(--bw-surface) solid var(--line-dark);
     background: var(--paper);
     padding: 1.9rem 1.7rem 2rem;
-    transition: border-color 0.18s ease;
+    transition: border-color var(--dur-fast) var(--ease-lay);
   }
   .chan::before {
     content: '';
@@ -127,13 +127,21 @@ const channels = [
     background: var(--gold);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.28s var(--ease-lay);
+    transition: transform var(--dur-mid) var(--ease-lay);
   }
-  .chan:hover {
+  .chan:active {
     border-color: var(--purple-text);
   }
-  .chan:hover::before {
+  .chan:active::before {
     transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .chan:hover {
+      border-color: var(--purple-text);
+    }
+    .chan:hover::before {
+      transform: scaleX(1);
+    }
   }
 
   .chan__icon {
@@ -147,7 +155,7 @@ const channels = [
   }
 
   .chan__name {
-    font-size: 1.35rem;
+    font-size: var(--text-md);
     margin-top: 1.1rem;
   }
   .chan__handle {

@@ -7,6 +7,7 @@ import ProductPlate from '../ProductPlate.astro';
 import LayerLines from '../LayerLines.astro';
 import { ui, type UIKey, type Lang } from '../../i18n/ui';
 import { SITE } from '../../consts';
+import { pathFor } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -25,6 +26,16 @@ const catLabel = (c: string) =>
 const origins = ['all', 'original', 'remix'] as const;
 const originLabel = (o: string) =>
   o === 'all' ? t('works.filter.allOrigins') : t(`origin.${o}` as UIKey);
+
+/* Ritmo della griglia: coppie 7+5, 5+7. Calcolato sull'ordine dei pezzi
+   *visibili* (lo rifà lo script a ogni filtro): le celle nascoste non
+   contano, quindi nessuna cella resta sola a metà riga per colpa del
+   nth-child. Se il numero di pezzi è dispari, la mezza riga libera
+   accanto all'ultimo la chiude un invito a scrivere. */
+const SPANS = [7, 5, 5, 7];
+const spanAt = (i: number) => SPANS[i % 4];
+const odd = works.length % 2 === 1;
+const fillSpan = odd ? 12 - spanAt(works.length - 1) : 12;
 
 const sections: Array<{ id: string; label: UIKey }> = [
   { id: 'archivio', label: 'rail.archive' },
@@ -64,19 +75,38 @@ const sections: Array<{ id: string; label: UIKey }> = [
             }
           </div>
         </div>
-        <p class="count">
-          <span data-count>{works.length}</span> {t('works.count')}
+        <p
+          class="count"
+          aria-live="polite"
+          data-count-wrap
+          data-one={t('works.count.one')}
+          data-many={t('works.count')}
+        >
+          <span data-count>{works.length}</span>
+          <span data-count-label>{t('works.count')}</span>
         </p>
       </div>
 
       <div class="works-grid" data-grid id="pezzi">
         {
-          works.map((entry) => (
-            <div class="works-grid__cell" data-category={entry.data.category} data-origin={entry.data.origin}>
+          works.map((entry, i) => (
+            <div
+              class="works-grid__cell"
+              data-category={entry.data.category}
+              data-origin={entry.data.origin}
+              data-span={spanAt(i)}
+            >
               <ProductPlate entry={entry} lang={lang} />
             </div>
           ))
         }
+        <div class="works-grid__cell works-grid__fill" data-fill-cell data-fill={odd ? 'on' : 'off'} data-span={fillSpan}>
+          <aside class="fill">
+            <h3 class="fill__title">{t('works.fill.title')}</h3>
+            <p class="fill__text">{t('works.fill.text')}</p>
+            <a class="btn btn--solid fill__action" href={pathFor('contatti', lang)}>{t('works.fill.action')}</a>
+          </aside>
+        </div>
       </div>
 
       <p class="empty" data-empty hidden>{t('works.empty')}</p>
@@ -93,7 +123,11 @@ const sections: Array<{ id: string; label: UIKey }> = [
   const catChips = document.querySelectorAll('[data-filter-cat]');
   const cells = document.querySelectorAll('[data-grid] > [data-category]');
   const counter = document.querySelector('[data-count]');
+  const counterLabel = document.querySelector('[data-count-label]');
+  const counterWrap = document.querySelector('[data-count-wrap]');
+  const fillCell = document.querySelector('[data-fill-cell]');
   const empty = document.querySelector('[data-empty]');
+  const SPANS = [7, 5, 5, 7];
 
   let originFilter = 'all';
   let catFilter = 'all';
@@ -105,9 +139,21 @@ const sections: Array<{ id: string; label: UIKey }> = [
         (originFilter === 'all' || cell.dataset.origin === originFilter) &&
         (catFilter === 'all' || cell.dataset.category === catFilter);
       cell.hidden = !show;
-      if (show) visible++;
+      if (show) {
+        cell.dataset.span = String(SPANS[visible % 4]);
+        visible++;
+      }
     });
     if (counter) counter.textContent = String(visible);
+    if (counterLabel && counterWrap) {
+      counterLabel.textContent = visible === 1 ? counterWrap.dataset.one : counterWrap.dataset.many;
+    }
+    if (fillCell) {
+      const odd = visible % 2 === 1;
+      fillCell.hidden = visible === 0;
+      fillCell.dataset.fill = odd ? 'on' : 'off';
+      fillCell.dataset.span = String(odd ? 12 - SPANS[(visible - 1) % 4] : 12);
+    }
     if (empty) empty.hidden = visible > 0;
   };
 
@@ -165,18 +211,40 @@ const sections: Array<{ id: string; label: UIKey }> = [
     height: 100%;
   }
   @media (min-width: 760px) {
-    .works-grid__cell:nth-child(4n + 1) {
+    .works-grid__cell[data-span='7'] {
       grid-column: span 7;
     }
-    .works-grid__cell:nth-child(4n + 2) {
+    .works-grid__cell[data-span='5'] {
       grid-column: span 5;
     }
-    .works-grid__cell:nth-child(4n + 3) {
-      grid-column: span 5;
+    /* con numero pari di pezzi la cella-invito non serve in griglia */
+    .works-grid__fill[data-fill='off'] {
+      display: none;
     }
-    .works-grid__cell:nth-child(4n + 4) {
-      grid-column: span 7;
-    }
+  }
+
+  /* L'invito che chiude la mezza riga: piastra un gradino sopra la pagina */
+  .fill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.1rem;
+    height: 100%;
+    padding: clamp(1.8rem, 4vw, 3.2rem);
+    background: var(--paper-dim);
+    border: var(--bw-surface) solid var(--line-dark);
+  }
+  .fill__title {
+    font-size: var(--text-xl);
+    max-width: 14ch;
+  }
+  .fill__text {
+    max-width: 32ch;
+    color: var(--ink-soft);
+  }
+  .fill__action {
+    margin-top: 0.4rem;
   }
 
   .empty {

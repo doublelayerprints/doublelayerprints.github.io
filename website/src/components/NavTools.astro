@@ -91,9 +91,21 @@ const t = (key: UIKey): string => ui[lang][key];
     display: inline-flex;
     align-items: center;
     height: 2.125rem; /* ~34px */
-    border: 1px solid var(--line-dark);
+    border: var(--bw-ui) solid var(--line-dark);
     background: color-mix(in srgb, var(--paper-dim) 50%, transparent);
     font-family: var(--font-mono);
+  }
+  /* Touch: il gruppo arriva a 44px di altezza */
+  @media (pointer: coarse) {
+    .tools {
+      height: 2.75rem;
+    }
+    .tools__theme {
+      width: 2.75rem;
+    }
+    .tools__lang-item {
+      padding: 0.5rem 0.35rem;
+    }
   }
 
   .tools__theme {
@@ -108,22 +120,32 @@ const t = (key: UIKey): string => ui[lang][key];
     border: none;
     cursor: pointer;
     transition:
-      color 0.16s ease,
-      background 0.16s ease;
+      color var(--dur-fast) var(--ease-lay),
+      background var(--dur-fast) var(--ease-lay);
   }
   .tools__theme svg {
-    transition: transform 0.22s var(--ease-lay);
+    transition: transform var(--dur-fast) var(--ease-lay);
   }
-  .tools__theme:hover {
+  .tools__theme:active {
     color: var(--purple-text);
-    background: color-mix(in srgb, var(--purple-text) 10%, transparent);
+    background: color-mix(in srgb, var(--purple-text) 16%, transparent);
   }
-  .tools__theme:hover svg {
-    transform: rotate(15deg);
-  }
-  :root[data-theme='dark'] .tools__theme:hover {
+  :root[data-theme='dark'] .tools__theme:active {
     color: var(--gold);
-    background: color-mix(in srgb, var(--gold) 12%, transparent);
+    background: color-mix(in srgb, var(--gold) 18%, transparent);
+  }
+  @media (hover: hover) {
+    .tools__theme:hover {
+      color: var(--purple-text);
+      background: color-mix(in srgb, var(--purple-text) 10%, transparent);
+    }
+    .tools__theme:hover svg {
+      transform: rotate(15deg);
+    }
+    :root[data-theme='dark'] .tools__theme:hover {
+      color: var(--gold);
+      background: color-mix(in srgb, var(--gold) 12%, transparent);
+    }
   }
 
   .tools__theme-sun {
@@ -157,7 +179,7 @@ const t = (key: UIKey): string => ui[lang][key];
     padding-inline: 0.7rem;
     height: 100%;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.04em;
   }
   .tools__lang-item {
@@ -165,10 +187,15 @@ const t = (key: UIKey): string => ui[lang][key];
     text-decoration: none;
     font-weight: 500;
     padding: 0.1rem 0.15rem;
-    transition: color 0.16s ease;
+    transition: color var(--dur-fast) var(--ease-lay);
   }
-  .tools__lang-item:hover {
+  .tools__lang-item:active {
     color: var(--ink);
+  }
+  @media (hover: hover) {
+    .tools__lang-item:hover {
+      color: var(--ink);
+    }
   }
   .tools__lang-cur,
   .tools__lang-item[aria-current] {
@@ -177,7 +204,7 @@ const t = (key: UIKey): string => ui[lang][key];
   }
   .tools__lang-slash {
     color: var(--line-dark);
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     user-select: none;
   }
 
