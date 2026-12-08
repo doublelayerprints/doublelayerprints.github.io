@@ -18,4 +18,4 @@ featured: false
 order: 19
 ---
 
-L'anatra nera col becco e i piedi arancioni e il colletto bianco al collo. Piumaggio pieno e contrasti netti: il look da solo la rende riconoscibile.
+L’anatra nera dal becco e dai piedi arancioni, con il colletto bianco al collo. Piumaggio nero pieno e contrasti netti: bastano i colori a riconoscerla.

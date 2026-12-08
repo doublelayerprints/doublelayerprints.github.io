@@ -14,7 +14,7 @@ photos:
   - 'images/works/rayquaza-4.jpg'
 alt: 'Black Rayquaza with red and yellow details coiled on a white cloud, 3D printed in multicolor'
 featured: true
-order: 26
+order: 1
 ---
 
-The sky dragon in its shiny colors: black body, yellow rings, red fins and mouth. It coils on a white cloud that comes off the rest.
+The sky dragon in its shiny colors: black body, yellow rings, red fins and mouth. It coils on a white cloud, printed separately and removable.

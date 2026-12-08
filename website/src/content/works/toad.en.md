@@ -19,4 +19,4 @@ featured: false
 order: 16
 ---
 
-The most famous mushroom in the kingdom: white cap with red spots, blue vest with yellow trim and brown shoes. Round, even spots: the detail that makes the whole figure.
+The most famous mushroom in the kingdom: white cap with red spots, blue vest with yellow trim and brown shoes. The spots are round and even: the detail that holds the whole figure together.

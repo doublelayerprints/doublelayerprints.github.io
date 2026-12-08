@@ -19,4 +19,4 @@ featured: true
 order: 7
 ---
 
-L'idraulico in posa da combattimento: cappello rosso con la M, salopette blu, guanti bianchi e baffi curati. Tanti passaggi di colore in pochi centimetri, tutti netti.
+L’idraulico in posa da combattimento: cappello rosso con la M, salopette blu, guanti bianchi e baffi curati. Tanti cambi di colore in pochi centimetri, tutti netti.

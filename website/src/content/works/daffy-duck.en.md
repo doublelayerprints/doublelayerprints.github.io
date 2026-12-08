@@ -18,4 +18,4 @@ featured: false
 order: 19
 ---
 
-The black duck with the orange bill and feet and the white neck collar. Solid feathers, sharp contrasts: the look alone makes him unmistakable.
+The black duck with an orange bill and feet and a white collar around the neck. Solid black plumage and sharp contrasts: the colors alone are enough to know him.

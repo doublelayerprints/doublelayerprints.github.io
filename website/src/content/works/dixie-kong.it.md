@@ -18,4 +18,4 @@ featured: false
 order: 9
 ---
 
-La scimmietta dalla coda bionda a cavatappi: berretto e top magenta, occhi verdi e pelo marrone col muso beige. Un mix di colori acceso che la fa spiccare ovunque.
+La scimmietta dalla coda bionda a cavatappi: berretto e top magenta, occhi verdi e pelo marrone con il muso beige. Una combinazione di colori accesa che si nota ovunque.

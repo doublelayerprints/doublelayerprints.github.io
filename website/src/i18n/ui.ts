@@ -61,7 +61,7 @@ export const ui = {
     'process.title': 'Come lavoriamo',
     'process.1.title': 'Progettiamo',
     'process.1.text':
-      'Ogni pezzo nasce da un modello 3D: lo disegniamo o lo adattiamo, poi lo affettiamo con attenzione a orientamento, supporti e riempimento.',
+      'Ogni pezzo nasce da un modello 3D: lo disegniamo o lo adattiamo, poi lo prepariamo per lo slicing, curando orientamento, supporti e riempimento.',
     'process.2.title': 'Stampiamo',
     'process.2.text':
       'Le nostre due stampanti lavorano in parallelo. Per ogni oggetto scegliamo il filamento giusto tra PLA e PLA+.',
@@ -72,14 +72,14 @@ export const ui = {
     // Home — about teaser
     'home.about.title': 'Due strati, come noi',
     'home.about.text':
-      'Double LayeR è il nome del nostro modo di lavorare: la stampa 3D costruisce gli oggetti uno strato alla volta, e noi siamo in due a costruire questo progetto. Tancredi smanetta con firmware e slicer, Rachele sceglie colori e finiture.',
+      'Double LayeR è il nostro modo di lavorare: la stampa 3D costruisce gli oggetti uno strato alla volta, e noi siamo in due a costruire questo progetto. Tancredi si occupa di modelli, firmware e slicer, Rachele sceglie colori e finiture.',
     'home.about.cta': 'La nostra storia',
 
     // Lavori
     'works.eyebrow': '; ARCHIVIO STAMPE / 0.12-0.28 MM',
     'works.title': 'I lavori',
     'works.intro':
-      'Tutto quello che è uscito dalle nostre stampanti e vale la pena mostrare. Filtra per origine e categoria, apri un pezzo per vedere foto e specifiche.',
+      'Tutto ciò che è uscito dalle nostre stampanti e vale la pena mostrare. Filtra per origine e categoria, apri un pezzo per vedere foto e specifiche.',
     'works.filter.all': 'Tutte',
     'works.filter.allOrigins': 'Tutte le origini',
     'works.filter.originLabel': 'Filtra per origine',
@@ -115,7 +115,7 @@ export const ui = {
     'work.photoPlaceholder': 'Foto in arrivo — il pezzo esiste, la foto professionale no (ancora).',
 
     // Chi siamo
-    'about.eyebrow': '; IL LABORATORIO & LE MACCHINE',
+    'about.eyebrow': '; DUE STAMPANTI · DUE PERSONE',
     'about.title': 'Chi siamo',
     'about.printers.title': 'Le nostre stampanti',
     'about.cta': 'Vieni a vedere i pezzi',
@@ -191,7 +191,7 @@ export const ui = {
     'rail.selected': 'Selected works',
     'rail.process': 'How we work',
     'rail.duo': 'Two layers',
-    'rail.talk': "Let's talk",
+    'rail.talk': 'Let\u2019s talk',
     'rail.piece': 'The piece',
     'rail.specs': 'Print specs',
     'rail.about': 'About us',
@@ -200,7 +200,7 @@ export const ui = {
     'rail.pieces': 'The pieces',
 
     'hero.tagline':
-      'We are Tancredi and Rachele: two people, two printers, one obsession with well-made objects. Every piece you see here came out of our workshop, layer after layer.',
+      'We are Tancredi and Rachele: two people, two printers, one obsession with well-made objects. Every piece you see here was built in our workshop, layer by layer.',
     'hero.cta.works': 'See the works',
     'hero.cta.contact': 'Get in touch',
     'hero.photoCaption': 'The workshop: Kobra 3 and Kobra X',
@@ -209,23 +209,23 @@ export const ui = {
 
     'home.selected.title': 'Selected works',
     'home.selected.intro':
-      'The pieces we are most proud of: figures, home objects and small sculptures. Each one is printed, checked and finished by us.',
+      'The pieces we are proudest of: figures, home objects and small sculptures. Each one is printed, checked and finished by us.',
     'home.selected.all': 'All works',
 
     'process.title': 'How we work',
     'process.1.title': 'We design',
     'process.1.text':
-      'Every piece starts as a 3D model: we draw or adapt it, then slice it with care for orientation, supports and infill.',
+      'Every piece starts as a 3D model: we design or adapt it, then prepare it for slicing, taking care over orientation, supports and infill.',
     'process.2.title': 'We print',
     'process.2.text':
       'Our two printers work in parallel. For each object we pick the right filament between PLA and PLA+.',
     'process.3.title': 'We finish',
     'process.3.text':
-      'We remove supports, check surfaces and fix details by hand. If a piece does not convince us, we print it again.',
+      'We remove the supports, check the surfaces and fix the details by hand. If a piece doesn\u2019t satisfy us, we print it again.',
 
     'home.about.title': 'Two layers, like us',
     'home.about.text':
-      'Double LayeR is the name of how we work: 3D printing builds objects one layer at a time, and we are two people building this project. Tancredi tinkers with firmware and slicers, Rachele picks colors and finishes.',
+      'Double LayeR is how we work: 3D printing builds objects one layer at a time, and there are two of us building this project. Tancredi takes care of models, firmware and slicers, Rachele picks colors and finishes.',
     'home.about.cta': 'Our story',
 
     // Works
@@ -237,7 +237,7 @@ export const ui = {
     'works.filter.allOrigins': 'All origins',
     'works.filter.originLabel': 'Filter by origin',
     'works.filterLabel': 'Filter by category',
-    'works.empty': 'No pieces with these filters, yet.',
+    'works.empty': 'No pieces match these filters (yet).',
     'works.count': 'pieces',
     'works.count.one': 'piece',
     'works.fill.title': 'Can\u2019t find what you\u2019re looking for?',
@@ -312,7 +312,7 @@ export const ui = {
 
     '404.title': 'Missing layer',
     '404.text':
-      'This page does not exist: like a skipped layer in a print. Head back home and restart from the bed.',
+      'This page doesn\u2019t exist: it\u2019s like a skipped layer in a print. Head back home and start again from the bed.',
     '404.cta': 'Back to home',
   },
 } as const;

@@ -18,4 +18,4 @@ featured: false
 order: 13
 ---
 
-The electric Pokémon sitting down: spiky yellow fur, white collar and big ears with black insides. Every fur tip stays clean and separate, no merging.
+The electric Pokémon, sitting: spiky yellow fur, a white collar and big ears with black insides. Every tip of the fur stays separate from the others.

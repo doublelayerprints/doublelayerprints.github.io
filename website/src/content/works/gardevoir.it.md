@@ -19,4 +19,4 @@ featured: false
 order: 21
 ---
 
-Il Pokémon dell'eleganza: caschetto verde, vestito bianco che si apre a fiore e cintura rossa a spezzare il tutto. Tre colori, curve morbide e una figura che regge lo sguardo da ogni lato.
+Il Pokémon dell’eleganza: caschetto verde, abito bianco che si apre come un fiore e cintura rossa a spezzare il bianco. Tre colori, curve morbide e una figura che sta bene da ogni lato.

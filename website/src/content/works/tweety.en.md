@@ -19,4 +19,4 @@ featured: true
 order: 20
 ---
 
-The yellow canary sitting down: black tuft, blue eyes, orange beak and feet. Round, smooth shapes on a bright yellow that forgives nothing.
+The yellow canary, sitting: black tuft, blue eyes, orange beak and feet. Round, smooth shapes in a bright yellow where every flaw would show.

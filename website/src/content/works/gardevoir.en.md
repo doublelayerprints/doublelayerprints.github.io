@@ -19,4 +19,4 @@ featured: false
 order: 21
 ---
 
-The elegance Pokémon: a green bob cut, a white gown opening like a flower and a red sash cutting through it all. Three colors, smooth curves and a figure that holds up from every side.
+The elegance Pokémon: a green bob, a white gown that opens like a flower and a red sash breaking up the white. Three colors, smooth curves and a figure that looks good from every side.

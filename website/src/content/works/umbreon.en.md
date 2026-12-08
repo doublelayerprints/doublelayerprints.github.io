@@ -19,4 +19,4 @@ featured: false
 order: 14
 ---
 
-The night Pokémon: deep black with yellow rings on ears, forehead and legs, and red eyes. The solid black makes the rings stand out even more.
+The night Pokémon: deep black with yellow rings on the ears, forehead and legs, and red eyes. Against the solid black, the rings stand out even more.

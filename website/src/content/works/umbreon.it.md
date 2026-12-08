@@ -19,4 +19,4 @@ featured: false
 order: 14
 ---
 
-Il Pokémon della notte: nero profondo, anelli gialli su orecchie, fronte e zampe, occhi rossi. Il nero pieno fa risaltare gli anelli ancora di più.
+Il Pokémon della notte: nero profondo, anelli gialli su orecchie, fronte e zampe, occhi rossi. Sul nero pieno gli anelli risaltano ancora di più.

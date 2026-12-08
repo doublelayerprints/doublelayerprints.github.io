@@ -17,4 +17,4 @@ featured: false
 order: 22
 ---
 
-The very first enemy: a brown mushroom with furrowed black brows, huge eyes and white fangs sticking out. Small, angry, instantly recognizable.
+The very first enemy: a brown mushroom with furrowed black brows, huge eyes and white fangs showing. Small, angry, recognizable at a glance.

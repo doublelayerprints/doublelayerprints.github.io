@@ -16,4 +16,4 @@ featured: false
 order: 23
 ---
 
-Il solito fungo arrabbiato con in più un paio di ali bianche spiegate: adesso può raggiungerti anche in volo. Il bianco delle ali contrasta col marrone del corpo.
+Il solito fungo arrabbiato, con in più un paio di ali bianche spiegate: ora può raggiungerti anche in volo. Il bianco delle ali risalta sul marrone del corpo.

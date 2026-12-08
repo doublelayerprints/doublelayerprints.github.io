@@ -19,4 +19,4 @@ featured: true
 order: 18
 ---
 
-L'apprendista stregone: cappello blu a stelle e luna, mantello rosso, bacchetta blu in mano e guanti bianchi. Le stelle del cappello sono minuscole e ognuna al posto giusto.
+L’apprendista stregone: cappello blu a stelle e luna, mantello rosso, bacchetta blu in mano e guanti bianchi. Le stelle del cappello sono minuscole, ognuna al suo posto.

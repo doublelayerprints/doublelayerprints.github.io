@@ -18,4 +18,4 @@ featured: false
 order: 12
 ---
 
-La principessa del regno con l'abito giallo e arancio, la corona rosa e i guanti bianchi. Tanti colori concentrati in una figura sola, tutti al posto giusto.
+La principessa del regno con l’abito giallo e arancio, la corona rosa e i guanti bianchi. Tanti colori in una figura sola, ciascuno nel suo punto preciso.

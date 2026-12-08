@@ -19,4 +19,4 @@ featured: false
 order: 16
 ---
 
-Il fungo più famoso del regno: cappello bianco con pois rossi, gilet blu con orlo giallo e scarpe marroni. Pois rotondi e regolari: il dettaglio che fa tutta la figura.
+Il fungo più famoso del regno: cappello bianco con pois rossi, gilet blu con orlo giallo e scarpe marroni. I pois sono tondi e regolari: è il dettaglio che regge tutta la figura.

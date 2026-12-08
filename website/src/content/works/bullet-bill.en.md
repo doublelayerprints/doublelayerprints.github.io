@@ -23,4 +23,4 @@ featured: false
 order: 17
 ---
 
-The angriest projectile in the kingdom: a black figure with angry eyes and a white fist, ready to shoot out of the skull-emblem cannon. Full black against white details: sharp contrast, instantly readable.
+The angriest bullet in the kingdom: a black figure with glaring eyes and a white fist, ready to shoot out of the skull-emblem cannon. Solid black with white details: a sharp contrast you read at a glance.

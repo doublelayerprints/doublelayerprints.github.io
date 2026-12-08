@@ -16,4 +16,4 @@ featured: true
 order: 15
 ---
 
-The purple ghost with the widest grin in the kingdom: white teeth, red eyes and tongue out in the open. A round, chunky body with pointed ears and a spiky back.
+The purple ghost with the widest grin around: white teeth, red eyes and tongue out. A round, chunky body with pointed ears and a spiky back.

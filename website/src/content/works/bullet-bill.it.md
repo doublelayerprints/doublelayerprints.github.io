@@ -23,4 +23,4 @@ featured: false
 order: 17
 ---
 
-Il proiettile più arrabbiato del regno: figura nera con occhi cattivi e pugno bianco, in attesa di schizzare fuori dal cannone con l'emblema del teschio. Nero pieno e dettagli bianchi: contrasto netto e figura leggibilissima.
+Il proiettile più arrabbiato del regno: figura nera dagli occhi cattivi e dal pugno bianco, pronta a schizzare fuori dal cannone con l’emblema del teschio. Nero pieno e dettagli bianchi: un contrasto netto che si legge a colpo d’occhio.

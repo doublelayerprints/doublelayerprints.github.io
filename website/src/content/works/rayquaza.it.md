@@ -14,7 +14,7 @@ photos:
   - 'images/works/rayquaza-4.jpg'
 alt: 'Rayquaza nero con dettagli rossi e gialli che si avvolge su una nuvola bianca, stampato in 3D a colori'
 featured: true
-order: 26
+order: 1
 ---
 
-Il drago del cielo in versione cromatica: corpo nero, anelli gialli, pinne e bocca rosse. Si avvolge su una nuvola bianca che si stacca dal resto.
+Il drago del cielo in versione cromatica: corpo nero, anelli gialli, pinne e bocca rosse. Si avvolge su una nuvola bianca, stampata a parte e staccabile.

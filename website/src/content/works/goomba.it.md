@@ -17,4 +17,4 @@ featured: false
 order: 22
 ---
 
-Il primo avversario di sempre: fungo marrone con sopracciglia nere aggrottate, occhi enormi e zanne bianche in fuori. Piccolo, arrabbiato, subito riconoscibile.
+Il primo avversario di sempre: fungo marrone con sopracciglia nere aggrottate, occhi enormi e zanne bianche in vista. Piccolo, arrabbiato, riconoscibile al volo.

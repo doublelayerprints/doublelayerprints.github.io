@@ -18,4 +18,4 @@ featured: false
 order: 13
 ---
 
-Il Pokémon elettrico in versione seduta: pelo giallo a punte, colletto bianco e orecchie grandi con l'interno nero. Le punte restano tutte ben distinte, senza fusioni.
+Il Pokémon elettrico, seduto: pelo giallo a punte, colletto bianco e orecchie grandi con l’interno nero. Ogni punta del pelo resta separata dalle altre.

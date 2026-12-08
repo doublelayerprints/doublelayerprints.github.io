@@ -27,16 +27,6 @@ const origins = ['all', 'original', 'remix'] as const;
 const originLabel = (o: string) =>
   o === 'all' ? t('works.filter.allOrigins') : t(`origin.${o}` as UIKey);
 
-/* Ritmo della griglia: coppie 7+5, 5+7. Calcolato sull'ordine dei pezzi
-   *visibili* (lo rifà lo script a ogni filtro): le celle nascoste non
-   contano, quindi nessuna cella resta sola a metà riga per colpa del
-   nth-child. Se il numero di pezzi è dispari, la mezza riga libera
-   accanto all'ultimo la chiude un invito a scrivere. */
-const SPANS = [7, 5, 5, 7];
-const spanAt = (i: number) => SPANS[i % 4];
-const odd = works.length % 2 === 1;
-const fillSpan = odd ? 12 - spanAt(works.length - 1) : 12;
-
 const sections: Array<{ id: string; label: UIKey }> = [
   { id: 'archivio', label: 'rail.archive' },
   { id: 'pezzi', label: 'rail.pieces' },
@@ -48,7 +38,7 @@ const sections: Array<{ id: string; label: UIKey }> = [
   <SectionBar lang={lang} sections={sections} />
   <section class="section">
     <div class="container">
-      <div class="section-head" id="archivio">
+      <div class="section-head works-head" id="archivio">
         <span class="section-eyebrow">{t('works.eyebrow')}</span>
         <h1 class="section-title">{t('works.title')}</h1>
         <p class="section-intro">{t('works.intro')}</p>
@@ -89,18 +79,13 @@ const sections: Array<{ id: string; label: UIKey }> = [
 
       <div class="works-grid" data-grid id="pezzi">
         {
-          works.map((entry, i) => (
-            <div
-              class="works-grid__cell"
-              data-category={entry.data.category}
-              data-origin={entry.data.origin}
-              data-span={spanAt(i)}
-            >
-              <ProductPlate entry={entry} lang={lang} />
+          works.map((entry) => (
+            <div class="works-grid__cell" data-category={entry.data.category} data-origin={entry.data.origin}>
+              <ProductPlate entry={entry} lang={lang} variant="compact" />
             </div>
           ))
         }
-        <div class="works-grid__cell works-grid__fill" data-fill-cell data-fill={odd ? 'on' : 'off'} data-span={fillSpan}>
+        <div class="works-grid__cell works-grid__fill" data-fill-cell>
           <aside class="fill">
             <h3 class="fill__title">{t('works.fill.title')}</h3>
             <p class="fill__text">{t('works.fill.text')}</p>
@@ -126,8 +111,20 @@ const sections: Array<{ id: string; label: UIKey }> = [
   const counterLabel = document.querySelector('[data-count-label]');
   const counterWrap = document.querySelector('[data-count-wrap]');
   const fillCell = document.querySelector('[data-fill-cell]');
+  const grid = document.querySelector('[data-grid]');
   const empty = document.querySelector('[data-empty]');
-  const SPANS = [7, 5, 5, 7];
+  let visibleNow = cells.length;
+
+  /* L'ultima riga può restare corta: l'invito a scrivere occupa le
+     colonne libere (o, a riga piena, una fascia intera). Il numero di
+     colonne lo decide il CSS: si legge dalla griglia calcolata. */
+  const placeFill = () => {
+    if (!fillCell || !grid) return;
+    fillCell.hidden = visibleNow === 0;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const rest = visibleNow % cols;
+    fillCell.style.gridColumn = 'span ' + (rest === 0 ? cols : cols - rest);
+  };
 
   let originFilter = 'all';
   let catFilter = 'all';
@@ -139,21 +136,14 @@ const sections: Array<{ id: string; label: UIKey }> = [
         (originFilter === 'all' || cell.dataset.origin === originFilter) &&
         (catFilter === 'all' || cell.dataset.category === catFilter);
       cell.hidden = !show;
-      if (show) {
-        cell.dataset.span = String(SPANS[visible % 4]);
-        visible++;
-      }
+      if (show) visible++;
     });
+    visibleNow = visible;
     if (counter) counter.textContent = String(visible);
     if (counterLabel && counterWrap) {
       counterLabel.textContent = visible === 1 ? counterWrap.dataset.one : counterWrap.dataset.many;
     }
-    if (fillCell) {
-      const odd = visible % 2 === 1;
-      fillCell.hidden = visible === 0;
-      fillCell.dataset.fill = odd ? 'on' : 'off';
-      fillCell.dataset.span = String(odd ? 12 - SPANS[(visible - 1) % 4] : 12);
-    }
+    placeFill();
     if (empty) empty.hidden = visible > 0;
   };
 
@@ -166,6 +156,9 @@ const sections: Array<{ id: string; label: UIKey }> = [
       });
     });
   };
+
+  placeFill();
+  window.addEventListener('resize', placeFill);
 
   wireChips(originChips, 'filterOrigin', (v) => {
     originFilter = v;
@@ -193,6 +186,27 @@ const sections: Array<{ id: string; label: UIKey }> = [
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
+    min-width: 0;
+  }
+  /* Telefono: un filtro per riga, scorrevole di lato, invece di tre
+     righe di chip che mangiano la prima schermata. */
+  @media (max-width: 640px) {
+    .controls__groups {
+      width: calc(100% + 2 * var(--gutter));
+      margin-inline: calc(-1 * var(--gutter));
+    }
+    .chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+    .chip {
+      flex: none;
+    }
   }
   .count {
     font-family: var(--font-mono);
@@ -200,51 +214,103 @@ const sections: Array<{ id: string; label: UIKey }> = [
     color: var(--muted);
   }
 
-  .works-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(1.4rem, 3vw, 2.4rem);
-    align-items: stretch;
-  }
-  .works-grid__cell {
-    grid-column: span 12;
-    height: 100%;
-  }
-  @media (min-width: 760px) {
-    .works-grid__cell[data-span='7'] {
-      grid-column: span 7;
-    }
-    .works-grid__cell[data-span='5'] {
-      grid-column: span 5;
-    }
-    /* con numero pari di pezzi la cella-invito non serve in griglia */
-    .works-grid__fill[data-fill='off'] {
-      display: none;
-    }
+  /* Intestazione più bassa: la prima schermata deve mostrare già i pezzi */
+  .works-head {
+    margin-bottom: clamp(1.2rem, 3vw, 1.8rem);
   }
 
-  /* L'invito che chiude la mezza riga: piastra un gradino sopra la pagina */
+  /* Griglia fitta: 2 colonne su telefono, 3 da 640px, 4 da 1000px,
+     5 da 1280px. Tutte le card sono 3:4: le righe sono regolari. */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.6vw, 1.1rem);
+    align-items: stretch;
+  }
+  @media (min-width: 640px) {
+    .works-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .works-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .works-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .works-grid__cell {
+    min-width: 0;
+    height: 100%;
+  }
+
+  /* L'invito che chiude l'ultima riga: occupa le colonne rimaste libere
+     (le sceglie lo script), oppure una fascia intera a riga piena.
+     Senza script resta una fascia intera. */
+  .works-grid__fill {
+    grid-column: 1 / -1;
+    container: fill / inline-size;
+  }
   .fill {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 1.1rem;
+    gap: 0.7rem;
     height: 100%;
-    padding: clamp(1.8rem, 4vw, 3.2rem);
+    padding: 1.1rem;
     background: var(--paper-dim);
     border: var(--bw-surface) solid var(--line-dark);
   }
   .fill__title {
-    font-size: var(--text-xl);
-    max-width: 14ch;
+    font-size: var(--text-base);
   }
   .fill__text {
-    max-width: 32ch;
+    font-size: var(--text-sm);
     color: var(--ink-soft);
   }
   .fill__action {
-    margin-top: 0.4rem;
+    margin-top: 0.3rem;
+    padding: 0.7rem 1.1rem;
+  }
+  @container fill (min-width: 380px) {
+    .fill {
+      gap: 0.9rem;
+      padding: 1.6rem;
+    }
+    .fill__title {
+      font-size: var(--text-lg);
+    }
+    .fill__text {
+      font-size: var(--text-base);
+    }
+    .fill__action {
+      padding: 0.85rem 1.5rem;
+    }
+  }
+  /* fascia intera: titolo e testo a sinistra, azione a destra */
+  @container fill (min-width: 700px) {
+    .fill {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.8rem 2rem;
+    }
+    .fill__title {
+      font-size: var(--text-xl);
+      flex: 1 1 0;
+    }
+    .fill__text {
+      flex: 1 1 0;
+    }
+    .fill__action {
+      margin-top: 0;
+      flex: none;
+    }
   }
 
   .empty {

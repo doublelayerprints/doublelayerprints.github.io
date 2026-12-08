@@ -18,4 +18,4 @@ featured: false
 order: 12
 ---
 
-The kingdom's princess in her yellow and orange gown, pink crown and white gloves. Lots of colors packed into one small figure, each exactly where it belongs.
+The kingdom’s princess in her yellow and orange gown, pink crown and white gloves. Many colors in a single small figure, each one exactly where it should be.

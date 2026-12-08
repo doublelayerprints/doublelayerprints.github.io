@@ -18,4 +18,4 @@ featured: false
 order: 10
 ---
 
-La scimmietta più scatenata della famiglia Kong: corpo marrone, muso beige, cappellino rosso e maglietta con le stelle gialle. Le stelle sono piccole ma ben distinte.
+La scimmietta più scatenata della famiglia Kong: corpo marrone, muso beige, cappellino rosso e maglietta con le stelle gialle. Le stelle sono minuscole, ma si leggono una per una.

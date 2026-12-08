@@ -21,4 +21,4 @@ featured: false
 order: 8
 ---
 
-The green twin: L cap, blue overalls, long mustache and white gloves raised in victory. Lots of colors, all kept nicely apart.
+The green twin: cap with the L, blue overalls, long mustache and white gloves raised in victory. Lots of colors, each kept clean from the others.

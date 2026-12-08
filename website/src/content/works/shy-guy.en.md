@@ -16,4 +16,4 @@ featured: false
 order: 11
 ---
 
-The shyest character in the kingdom: red hood, white mask, brown belt and blue shoes. Simple and instantly recognizable, as it has always been.
+The shyest character in the kingdom: red hood, white mask, brown belt and blue shoes. Simple and unmistakable, as it has always been.

@@ -18,4 +18,4 @@ featured: false
 order: 27
 ---
 
-Il cane più coraggioso, a modo suo: pelo rosa, occhi enormi e spaventati, orecchie e naso marroni, baffi neri. Lo sguardo terrorizzato è tutto nei dettagli dipinti a strati.
+Il cane più coraggioso, a modo suo: pelo rosa, occhi enormi e spaventati, orecchie e naso marroni, baffi neri. Lo sguardo terrorizzato sta tutto nei dettagli stampati a strati.

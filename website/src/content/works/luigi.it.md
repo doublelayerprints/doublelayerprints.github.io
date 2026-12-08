@@ -21,4 +21,4 @@ featured: false
 order: 8
 ---
 
-Il gemello verde: cappello con la L, salopette blu, baffi lunghi e guanti bianchi alzati in segno di vittoria. Tanti colori, tutti ben separati.
+Il gemello verde: cappello con la L, salopette blu, baffi lunghi e guanti bianchi alzati in segno di vittoria. Tanti colori, ognuno ben separato dagli altri.

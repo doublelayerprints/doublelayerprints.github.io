@@ -19,4 +19,4 @@ featured: true
 order: 18
 ---
 
-The sorcerer's apprentice: blue star-and-moon hat, red robe, blue wand in hand and white gloves. The stars on the hat are tiny and each landed exactly in place.
+The sorcerer’s apprentice: blue star-and-moon hat, red robe, blue wand in hand and white gloves. The stars on the hat are tiny, each one in its place.

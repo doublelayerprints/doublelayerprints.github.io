@@ -6,11 +6,13 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   entry: CollectionEntry<'works'>;
   lang: Lang;
-  /** 'plate' = riquadro 3:4 fisso (pagina Lavori). 'tile' = cella del mosaico in home. */
-  variant?: 'plate' | 'tile';
+  /** 'plate' = riquadro 3:4 con materiale. 'compact' = riquadro 3:4 a griglia fitta
+   *  (pagina Lavori). 'tile' = cella del mosaico in home. */
+  variant?: 'plate' | 'compact' | 'tile';
 }
 const { entry, lang, variant = 'plate' } = Astro.props;
 const isTile = variant === 'tile';
+const isCompact = variant === 'compact';
 const t = (key: UIKey): string => ui[lang][key];
 const slug = entry.id.replace(/\.(it|en)$/, '');
 const catKey = `cat.${entry.data.category}` as UIKey;
@@ -23,7 +25,7 @@ const srcLight = asset(src);
 const darkSrc = asset(srcDark);
 ---
 
-<article class={isTile ? 'plate plate--tile' : 'plate'} data-category={entry.data.category}>
+<article class={`plate plate--${variant}`} data-category={entry.data.category}>
   <a class="plate__link" href={pathFor(`lavori/${slug}`, lang)}>
     <i class="plate__gold" aria-hidden="true"></i>
     <div class={isSvg ? 'plate__media' : 'plate__media plate__media--tall'}>
@@ -56,7 +58,7 @@ const darkSrc = asset(srcDark);
         <p class="plate__cat">{t(catKey)}&nbsp;·&nbsp;{t(originKey)}</p>
       </div>
       {
-        !isTile && entry.data.materials && (
+        variant === 'plate' && entry.data.materials && (
           <p class="plate__spec">
             <span>{entry.data.materials}</span>
           </p>
@@ -183,6 +185,27 @@ const darkSrc = asset(srcDark);
   }
   .plate--tile .plate__title {
     font-size: var(--text-base);
+  }
+
+  /* Variante compatta: la griglia della pagina Lavori è fitta (fino a
+     4 colonne), quindi meta più bassa, nome su più righe se serve,
+     categoria su una riga sola. */
+  .plate--compact .plate__meta {
+    padding: 0.7rem 0.85rem 0.8rem;
+  }
+  .plate--compact .plate__name {
+    min-width: 0;
+  }
+  .plate--compact .plate__title {
+    font-size: var(--text-ui);
+    line-height: 1.2;
+  }
+  .plate--compact .plate__cat {
+    margin-top: 0.2rem;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   @media (max-width: 520px) {

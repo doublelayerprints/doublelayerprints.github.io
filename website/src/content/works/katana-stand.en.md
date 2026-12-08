@@ -2,7 +2,7 @@
 title: 'Katana Wall Mount'
 category: home
 materials: 'PLA'
-colors: 'Black'
+colors: 'black'
 height: ''
 dimensions: ''
 weight: ''
@@ -15,4 +15,4 @@ featured: true
 order: 24
 ---
 
-Two identical wall arms: the blade rests on the fork, the scabbard lies in the hook. The katana stays on display, safe and still — the wall does the staging, no floor space needed.
+Two identical wall arms: the blade rests on the fork, the scabbard in the hook. The katana stays on display, steady and safe, and the wall becomes the stage: no floor space needed.

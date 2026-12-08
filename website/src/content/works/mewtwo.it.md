@@ -13,8 +13,8 @@ photos:
   - 'images/works/mewtwo-3.jpg'
   - 'images/works/mewtwo-4.jpg'
 alt: 'Mewtwo bianco e viola con una Poké Ball in mano, stampato in 3D a colori'
-featured: false
-order: 25
+featured: true
+order: 2
 ---
 
-Il Pokémon leggendario creato in laboratorio: corpo bianco, pancia e coda viola, sguardo severo e Poké Ball stretta in mano. La coda a spirale si regge da sola.
+Il Pokémon leggendario nato in laboratorio: corpo bianco, pancia e coda viola, sguardo severo e una Poké Ball stretta in mano. La lunga coda viola disegna una curva che chiude la figura.

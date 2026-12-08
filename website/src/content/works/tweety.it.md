@@ -19,4 +19,4 @@ featured: true
 order: 20
 ---
 
-Il canarino giallo seduto: ciuffo nero, occhi azzurri, becco e piedi arancioni. Forme tonde e lisce, su un giallo acceso che non perdona niente.
+Il canarino giallo, seduto: ciuffo nero, occhi azzurri, becco e piedi arancioni. Forme tonde e lisce in un giallo acceso, dove ogni imperfezione si vedrebbe.

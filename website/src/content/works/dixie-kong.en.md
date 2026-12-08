@@ -18,4 +18,4 @@ featured: false
 order: 9
 ---
 
-The little ape with the blonde corkscrew ponytail: magenta beret and top, green eyes, brown fur and a beige muzzle. A bright mix of colors that makes her stand out anywhere.
+The little ape with the blonde corkscrew ponytail: magenta beret and top, green eyes, brown fur and a beige muzzle. A bright mix of colors that stands out anywhere.

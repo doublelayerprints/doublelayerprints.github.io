@@ -16,4 +16,4 @@ featured: false
 order: 11
 ---
 
-Il personaggio più timido del regno: cappuccio rosso, maschera bianca, cintura marrone e scarpe blu. Semplice e subito riconoscibile, com'è sempre stato.
+Il personaggio più timido del regno: cappuccio rosso, maschera bianca, cintura marrone e scarpe blu. Semplice e inconfondibile, com’è sempre stato.

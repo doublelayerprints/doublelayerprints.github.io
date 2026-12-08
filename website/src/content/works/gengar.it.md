@@ -16,4 +16,4 @@ featured: true
 order: 15
 ---
 
-Il fantasma viola col sorriso più largo del regno: dentini bianchi, occhi rossi e lingua in vista. Corpo tondo e arrotondato, con orecchie a punta e schiena spinosa.
+Il fantasma viola dal sorriso più largo che ci sia: denti bianchi, occhi rossi e lingua in vista. Corpo tondo e massiccio, con orecchie a punta e schiena spinosa.

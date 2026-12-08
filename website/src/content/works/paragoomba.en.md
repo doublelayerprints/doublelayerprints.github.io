@@ -16,4 +16,4 @@ featured: false
 order: 23
 ---
 
-The usual angry mushroom with a pair of spread white wings added: now it can reach you by air too. The white wings contrast with the brown body.
+The usual angry mushroom, now with a pair of spread white wings: it can reach you by air too. The white of the wings stands out against the brown body.

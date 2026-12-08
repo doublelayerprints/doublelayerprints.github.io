@@ -19,4 +19,4 @@ featured: true
 order: 7
 ---
 
-The plumber in a fighting stance: red cap with the M, blue overalls, white gloves and a groomed mustache. Lots of color changes packed into a few centimeters, all crisp.
+The plumber in a fighting stance: red cap with the M, blue overalls, white gloves and a neat mustache. Lots of color changes in a few centimeters, all crisp.

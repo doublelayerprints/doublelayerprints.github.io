@@ -18,4 +18,4 @@ featured: false
 order: 10
 ---
 
-The most hyper little ape of the Kong family: brown body, beige face, red cap and a shirt with yellow stars. The stars are tiny but clearly defined.
+The most hyper little ape of the Kong family: brown body, beige face, red cap and a shirt with yellow stars. The stars are tiny, yet you can read each one.
