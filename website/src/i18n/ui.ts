@@ -268,7 +268,7 @@ export const ui = {
     'about.eyebrow': '; TWO PRINTERS · TWO PEOPLE',
     'about.title': 'About us',
     'about.printers.title': 'Our printers',
-    'about.cta': 'Come see the pieces',
+    'about.cta': 'See the works',
 
     'contact.eyebrow': '; DIRECT CHANNELS / RESPONSE 24H',
     'contact.title': 'Let\u2019s talk',
