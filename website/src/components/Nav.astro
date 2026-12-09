@@ -2,6 +2,7 @@
 import { pathFor } from '../i18n/utils';
 import { ui, type UIKey, type Lang } from '../i18n/ui';
 import NavTools from './NavTools.astro';
+import Mark from './Mark.astro';
 
 interface Props {
   lang: Lang;
@@ -22,6 +23,7 @@ const isCurrent = (route: string) =>
 <header class="nav">
   <div class="container nav__inner">
     <a class="nav__brand" href={pathFor('', lang)}>
+      <span class="nav__brand-mark"><Mark /></span>
       <span class="nav__brand-a">Double</span>
       <span class="nav__brand-b">
         <span class="nav__brand-b-echo" aria-hidden="true">LayeR</span>
@@ -208,6 +210,16 @@ const isCurrent = (route: string) =>
       position: absolute;
       inset: -0.65rem -0.4rem;
     }
+  }
+  .nav__brand-mark {
+    align-self: center;
+    display: flex;
+    height: 1.7rem;
+    margin-right: 0.15rem;
+  }
+  .nav__brand-mark :global(svg) {
+    height: 100%;
+    width: auto;
   }
   .nav__brand-a {
     color: var(--purple-text);

@@ -1,0 +1,54 @@
+---
+/**
+ * Il simbolo: due lastre isometriche impilate, quella d'oro sopra
+ * slitta di lato — il "double layer". Colori a facce (alto, sinistra,
+ * destra) per lastra; su tema scuro e nei fondi sempre scuri (footer,
+ * `onDark`) la lastra viola sale di tono per non perdersi sul fondo.
+ * Decorativo: il nome accessibile lo dà il wordmark accanto.
+ */
+interface Props {
+  onDark?: boolean;
+  class?: string;
+}
+const { onDark = false, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['mark-d', { 'mark-d--on-dark': onDark }, className]}
+  viewBox="10 22 80 69"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="mark-d__lo">
+    <polygon class="f-l" points="10,62 46,80 46,91 10,73"></polygon>
+    <polygon class="f-r" points="46,80 82,62 82,73 46,91"></polygon>
+    <polygon class="f-t" points="46,44 82,62 46,80 10,62"></polygon>
+  </g>
+  <g class="mark-d__up">
+    <polygon class="f-l" points="18,40 54,58 54,69 18,51"></polygon>
+    <polygon class="f-r" points="54,58 90,40 90,51 54,69"></polygon>
+    <polygon class="f-t" points="54,22 90,40 54,58 18,40"></polygon>
+  </g>
+</svg>
+
+<style>
+  .mark-d {
+    display: block;
+    width: auto;
+    --lo-t: #5b2e91;
+    --lo-l: #472271;
+    --lo-r: #33195a;
+  }
+  :global(:root[data-theme='dark']) .mark-d,
+  .mark-d--on-dark {
+    --lo-t: #8b68c9;
+    --lo-l: #5b2e91;
+    --lo-r: #472271;
+  }
+  .mark-d__lo .f-t { fill: var(--lo-t); }
+  .mark-d__lo .f-l { fill: var(--lo-l); }
+  .mark-d__lo .f-r { fill: var(--lo-r); }
+  .mark-d__up .f-t { fill: #ffce00; }
+  .mark-d__up .f-l { fill: #d6aa00; }
+  .mark-d__up .f-r { fill: #a98600; }
+</style>

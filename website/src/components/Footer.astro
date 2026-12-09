@@ -3,6 +3,7 @@ import { pathFor } from '../i18n/utils';
 import { ui, type UIKey, type Lang } from '../i18n/ui';
 import { SITE } from '../consts';
 import Wordmark from './Wordmark.astro';
+import Mark from './Mark.astro';
 import LayerLines from './LayerLines.astro';
 
 interface Props {
@@ -20,6 +21,7 @@ const menuLinks = [
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
+      <span class="footer__mark"><Mark onDark /></span>
       <Wordmark size="footer" onDark />
       <p class="footer__tagline">{t('footer.tagline')}</p>
     </div>
@@ -67,6 +69,15 @@ const menuLinks = [
     }
   }
 
+  .footer__mark {
+    display: flex;
+    height: clamp(2.6rem, 6vw, 3.6rem);
+    margin-bottom: 1.1rem;
+  }
+  .footer__mark :global(svg) {
+    height: 100%;
+    width: auto;
+  }
   .footer__tagline {
     margin-top: 1.4rem;
     max-width: 30ch;
