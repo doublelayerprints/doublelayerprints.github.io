@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Wordmark from '../Wordmark.astro';
+import Mark from '../Mark.astro';
 import GCodeStrip from '../GCodeStrip.astro';
 import LayerLines from '../LayerLines.astro';
 import PageRail from '../PageRail.astro';
@@ -58,6 +59,11 @@ const sections: Array<{ id: string; label: UIKey }> = [
       <div class="container hero__grid">
         <GCodeStrip />
         <div class="hero__text">
+          <div class="hero__mark" aria-hidden="true">
+            <Mark />
+            <span class="hero__mark-print"><Mark /></span>
+            <span class="hero__mark-head"></span>
+          </div>
           <Wordmark size="hero" printable />
           <p class="hero__tagline anim-rise">{t('hero.tagline')}</p>
           <div class="hero__cta anim-rise-late">
@@ -213,6 +219,48 @@ const sections: Array<{ id: string; label: UIKey }> = [
     .hero__text {
       margin-left: 13.5rem; /* spazio per la colonna di G-code */
     }
+  }
+  /* Simbolo sopra il wordmark. Durante l'intro segue la stessa
+     coreografia della scritta: la copia di riposo svanisce, una copia
+     "stampata" sale dal basso con --pp (prima la lastra viola, poi
+     quella d'oro) con la testa di stampa, e al rilascio torna piena. */
+  .hero__mark {
+    position: relative;
+    display: block;
+    width: fit-content;
+    height: clamp(3.4rem, 7.5vw, 5rem);
+    margin-bottom: 1.4rem;
+  }
+  .hero__mark :global(svg) {
+    height: 100%;
+    width: auto;
+  }
+  .hero__mark-print,
+  .hero__mark-head {
+    display: none;
+  }
+  :global(.hero-stage[data-scene-live]) .hero__mark > :global(svg) {
+    opacity: calc(1 - var(--k-word-ghost, 0));
+    translate: 0 calc(var(--k-word-ghost, 0) * -14px);
+  }
+  :global(.hero-stage[data-scene-live]) .hero__mark-print {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: inset(calc((1 - var(--pp, 0)) * 100%) 0 0 0);
+    opacity: calc(1 - var(--k-pfade, 0));
+  }
+  :global(.hero-stage[data-scene-live]) .hero__mark-head {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    bottom: calc(var(--pp, 0) * 100%);
+    background: var(--print-accent);
+    opacity: var(--k-head, 0);
+    pointer-events: none;
   }
   .hero__tagline {
     margin-top: 2.2rem;
