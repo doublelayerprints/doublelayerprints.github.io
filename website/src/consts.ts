@@ -18,6 +18,9 @@ export const SITE = {
   },
 } as const;
 
+// Strati della scena hero (foto, scritta): un solo numero per tutti.
+export const SCENE_LAYERS = 40;
+
 export const PRINTERS = [
   { model: 'Anycubic Kobra 3', type: { it: 'Bedslinger multicolore', en: 'Multicolor bedslinger' } },
   { model: 'Anycubic Kobra X', type: { it: 'FDM ad alta velocità', en: 'High-speed FDM' } },

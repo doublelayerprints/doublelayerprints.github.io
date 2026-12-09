@@ -8,10 +8,14 @@
  * Il primo paint è la pagina intera (il riposo coincide con i default
  * CSS), poi la timeline percorre le stesse finestre di prima: pausa,
  * dissolvenza, piatto, stampa a strati (foto + scritta), rilascio.
- * Qualsiasi input — rotella, touch, tastiera, scroll reale — completa
- * l'intro all'istante (data-scene-skip rilascia subito anche tagline
- * e CTA). Se la pagina si apre già scrollata (back/refresh) niente
- * intro; con bfcache si riprende a riposo. Attiva solo con JS e senza
+ * Qualsiasi input — rotella, touch, tastiera (anche Tab/Esc), scroll
+ * reale — completa l'intro all'istante (data-scene-skip rilascia
+ * subito anche tagline e CTA). Se la pagina si apre già scrollata
+ * (back/refresh) niente intro; con bfcache si riprende a riposo.
+ * L'intro gira a ogni arrivo in home. Gli strati (40 foto, 40 copie della
+ * scritta) vivono in <template> e si clonano solo se l'intro parte:
+ * chi non la vede non li scarica né li disegna. Tagline e CTA li
+ * rilascia la timeline (data-scene-release): nessun ritardo CSS. Attiva solo con JS e senza
  * prefers-reduced-motion, a ogni larghezza (sotto 760px era statica
  * fino al 2026-10-16: le ragioni — pin, stage allungato, flick —
  * non esistono più senza scroll). Il JS è solo il clock; le
@@ -108,8 +112,7 @@ const { id } = Astro.props;
 
     /* Timeline: segmenti [pDa, pA, secondi]. Le durate comprimono in
        ~1.85s ciò che prima dipendeva da ~1.4 schermate di scroll. Il
-       rilascio parte a ~1.45s: è il ritardo di tagline e CTA
-       (.anim-rise in global.css), da tenere allineati.
+       rilascio (p ≥ RELEASE_AT, a ~1.45s) fa salire tagline e CTA.
        Dentro ogni finestra vale l'easing W(); il raccordo tra
        segmenti è lineare sulla stessa p, quindi senza scatti. */
     var SEGS = [
@@ -133,6 +136,14 @@ const { id } = Astro.props;
       return 1;
     };
 
+    var RELEASE_AT = 0.68;
+    var released = false;
+    var release = function () {
+      if (released) return;
+      released = true;
+      stage.setAttribute('data-scene-release', '');
+    };
+
     var raf = 0;
     var t0 = 0;
     var started = false;
@@ -150,6 +161,7 @@ const { id } = Astro.props;
       if (!t0) t0 = now;
       var p = pAt((now - t0) / 1000);
       apply(p);
+      if (p >= RELEASE_AT) release();
       if (p >= 1) {
         done = true;
         detachSkip();
@@ -165,7 +177,7 @@ const { id } = Astro.props;
        `scroll` copre anche il ripristino della posizione (back dal
        browser, refresh a metà pagina): se la pagina si apre già
        scrollata l'intro non parte proprio. */
-    var SKIP_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'];
+    var SKIP_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home', 'Tab', 'Escape'];
     var skipOn = false;
 
     var onWheel = function () { finish(); };
@@ -209,15 +221,20 @@ const { id } = Astro.props;
       if (e.persisted) finish(); /* bfcache: si riprende a riposo */
     });
 
-    stage.setAttribute('data-scene-live', '');
-
-    /* Pagina aperta già scrollata: niente scena, solo il rilascio
-       dei delay di tagline/CTA. */
+    /* Niente scena se la pagina si apre già scrollata. */
     if (window.scrollY > 4) {
       finish();
-    } else {
-      attachSkip();
+      return;
     }
+
+    /* Solo ora si materializzano gli strati (40 foto, 40 scritte). */
+    var tpls = stage.querySelectorAll('template[data-layers-tpl]');
+    for (var ti = 0; ti < tpls.length; ti++) {
+      tpls[ti].parentNode.appendChild(tpls[ti].content.cloneNode(true));
+    }
+
+    stage.setAttribute('data-scene-live', '');
+    attachSkip();
 
     /* Parte al primo frame utile: dopo i font (le copie a strati
        della scritta devono misurarsi col carattere vero), con rete

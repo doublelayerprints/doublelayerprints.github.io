@@ -5,31 +5,65 @@
  * destra) per lastra; su tema scuro e nei fondi sempre scuri (footer,
  * `onDark`) la lastra viola sale di tono per non perdersi sul fondo.
  * Decorativo: il nome accessibile lo dà il wordmark accanto.
+ *
+ * Variante `printable` (hero): due copie sovrapposte. Durante l'intro
+ * la copia di riposo svanisce con la scritta, la copia "stampata" sale
+ * dal basso con --pp (prima la lastra viola, poi quella d'oro) e al
+ * rilascio torna piena — la stessa coreografia di Wordmark. Senza
+ * scena (nessun JS, reduced motion, intro già vista) resta ferma.
  */
 interface Props {
   onDark?: boolean;
+  printable?: boolean;
   class?: string;
 }
-const { onDark = false, class: className } = Astro.props;
+const { onDark = false, printable = false, class: className } = Astro.props;
+
+const layers = [
+  {
+    cls: 'mark-d__lo',
+    l: '10,62 46,80 46,91 10,73',
+    r: '46,80 82,62 82,73 46,91',
+    t: '46,44 82,62 46,80 10,62',
+  },
+  {
+    cls: 'mark-d__up',
+    l: '18,40 54,58 54,69 18,51',
+    r: '54,58 90,40 90,51 54,69',
+    t: '54,22 90,40 54,58 18,40',
+  },
+];
+const copies = printable ? ['mark-p__rest', 'mark-p__print'] : [className];
+const svgClass = (extra?: string) => ['mark-d', onDark && 'mark-d--on-dark', extra];
 ---
 
-<svg
-  class:list={['mark-d', { 'mark-d--on-dark': onDark }, className]}
-  viewBox="10 22 80 69"
-  aria-hidden="true"
-  focusable="false"
->
-  <g class="mark-d__lo">
-    <polygon class="f-l" points="10,62 46,80 46,91 10,73"></polygon>
-    <polygon class="f-r" points="46,80 82,62 82,73 46,91"></polygon>
-    <polygon class="f-t" points="46,44 82,62 46,80 10,62"></polygon>
-  </g>
-  <g class="mark-d__up">
-    <polygon class="f-l" points="18,40 54,58 54,69 18,51"></polygon>
-    <polygon class="f-r" points="54,58 90,40 90,51 54,69"></polygon>
-    <polygon class="f-t" points="54,22 90,40 54,58 18,40"></polygon>
-  </g>
-</svg>
+{
+  printable ? (
+    <span class="mark-p" aria-hidden="true">
+      {copies.map((c) => (
+        <svg class:list={svgClass(c)} viewBox="10 22 80 69" aria-hidden="true" focusable="false">
+          {layers.map((g) => (
+            <g class={g.cls}>
+              <polygon class="f-l" points={g.l} />
+              <polygon class="f-r" points={g.r} />
+              <polygon class="f-t" points={g.t} />
+            </g>
+          ))}
+        </svg>
+      ))}
+    </span>
+  ) : (
+    <svg class:list={svgClass(className)} viewBox="10 22 80 69" aria-hidden="true" focusable="false">
+      {layers.map((g) => (
+        <g class={g.cls}>
+          <polygon class="f-l" points={g.l} />
+          <polygon class="f-r" points={g.r} />
+          <polygon class="f-t" points={g.t} />
+        </g>
+      ))}
+    </svg>
+  )
+}
 
 <style>
   .mark-d {
@@ -51,4 +85,30 @@ const { onDark = false, class: className } = Astro.props;
   .mark-d__up .f-t { fill: #ffce00; }
   .mark-d__up .f-l { fill: #d6aa00; }
   .mark-d__up .f-r { fill: #a98600; }
+
+  /* ---- variante printable ---- */
+  .mark-p {
+    position: relative;
+    display: block;
+    width: fit-content;
+    height: 100%;
+  }
+  .mark-p .mark-d {
+    height: 100%;
+  }
+  .mark-p__print {
+    display: none;
+  }
+  :global(.hero-stage[data-scene-live]) .mark-p__rest {
+    opacity: calc(1 - var(--k-word-ghost, 0));
+    translate: 0 calc(var(--k-word-ghost, 0) * -14px);
+  }
+  :global(.hero-stage[data-scene-live]) .mark-p__print {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: inset(calc((1 - var(--pp, 0)) * 100%) 0 0 0);
+    opacity: calc(1 - var(--k-pfade, 0));
+  }
 </style>

@@ -574,16 +574,6 @@ h4 {
   .anim-laydown:nth-child(4) {
     animation-delay: 0.3s;
   }
-  /* Con l'intro "Deposizione" tagline e CTA salgono al rilascio,
-     quando l'inchiostro torna pieno (~1.45s dall'avvio, vedi SEGS in
-     HeroScene); se l'intro viene interrotta, [data-scene-skip] li
-     rilascia subito. */
-  .anim-rise {
-    animation: rise 0.7s var(--ease-lay) 1.45s both;
-  }
-  .anim-rise-late {
-    animation: rise 0.7s var(--ease-lay) 1.6s both;
-  }
 }
 
 /* ------------------------------------------------------------
@@ -664,7 +654,6 @@ h4 {
   z-index: 3;
   overflow: hidden;
   pointer-events: none;
-  --n: 40;
 }
 .hero__band {
   position: absolute;
@@ -689,6 +678,22 @@ h4 {
 }
 .hero-stage[data-scene-live] .hero__cta {
   transform: translateY(calc(var(--k-press, 0) * 9px));
+}
+
+/* Tagline e CTA: li comanda la scena. Restano nascosti finché la
+   timeline non arriva al rilascio (HeroScene aggiunge
+   data-scene-release), poi salgono: nessun ritardo scritto a mano da
+   tenere allineato al JS. Senza JS / reduced motion / intro già vista
+   `data-motion-ok` o `data-scene-skip` li lasciano visibili. */
+:root[data-motion-ok] .hero-stage:not([data-scene-release]):not([data-scene-skip]) .anim-rise,
+:root[data-motion-ok] .hero-stage:not([data-scene-release]):not([data-scene-skip]) .anim-rise-late {
+  opacity: 0;
+}
+.hero-stage[data-scene-release] .anim-rise {
+  animation: rise 0.7s var(--ease-lay) both;
+}
+.hero-stage[data-scene-release] .anim-rise-late {
+  animation: rise 0.7s var(--ease-lay) 0.15s both;
 }
 
 /* Skip dell'intro (input dell'utente o pagina aperta già scrollata):

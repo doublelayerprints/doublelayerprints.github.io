@@ -13,6 +13,8 @@
  * dissolvenza in registro, così i glifi non si leggono mai
  * "tagliati"). Aria residua: senza scena restano opacity 0.
  */
+import { SCENE_LAYERS } from '../consts';
+
 interface Props {
   size?: 'hero' | 'footer';
   onDark?: boolean;
@@ -20,7 +22,7 @@ interface Props {
 }
 const { size = 'hero', onDark = false, printable = false } = Astro.props;
 const Tag = size === 'hero' ? 'h1' : 'p';
-const N_SLICES = 40;
+const N_SLICES = SCENE_LAYERS;
 ---
 
 <Tag class:list={['mark', `mark--${size}`, { 'mark--on-dark': onDark }]}>
@@ -35,14 +37,16 @@ const N_SLICES = 40;
     <span class="mark__sub">prints</span>
     {
       printable && (
-        <span class="mark__slicestack" aria-hidden="true">
-          {Array.from({ length: N_SLICES }).map((_, i) => (
-            <span class="mark__slice" style={`--i:${i}`} aria-hidden="true">
-              <span class="mark__slice-a">Double</span>
-              <span class="mark__slice-b">LayeR</span>
-              <span class="mark__slice-sub">prints</span>
-            </span>
-          ))}
+        <span class="mark__slicestack" aria-hidden="true" style={`--n:${N_SLICES}`}>
+          <template data-layers-tpl>
+            {Array.from({ length: N_SLICES }).map((_, i) => (
+              <span class="mark__slice" style={`--i:${i}`} aria-hidden="true">
+                <span class="mark__slice-a">Double</span>
+                <span class="mark__slice-b">LayeR</span>
+                <span class="mark__slice-sub">prints</span>
+              </span>
+            ))}
+          </template>
         </span>
       )
     }
@@ -185,7 +189,6 @@ const N_SLICES = 40;
     position: absolute;
     inset: 0;
     display: block;
-    --n: 40;
   }
   .mark__slice {
     position: absolute;
